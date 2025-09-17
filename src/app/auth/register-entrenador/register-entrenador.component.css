@@ -1,0 +1,117 @@
+.general {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1c3913, #4a9621);
+    height: 100vh;
+  }
+  
+  .form {
+    background: white;
+    padding: 2rem 2rem;
+    margin-top: 0;
+    border-radius: 1.5rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 100%;
+    max-height: 570px;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #3b8a1e;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  
+  .message {
+    text-align: center;
+    font-size: 1rem;
+    color: #526947;
+    margin-bottom: 2rem;
+  }
+  
+  .flex {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .inputForm {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+  
+  .input {
+    padding: 0.8rem 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .input:focus {
+    border-color: #47af1e;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(68, 163, 28, 0.2);
+  }
+  
+  .button-submit {
+    padding: 0.9rem;
+    background: #259219;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 0.5rem;
+  }
+  
+  .button-submit:hover {
+    background: #67cc49;
+  }
+  
+  .error {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  
+  .signin {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+  
+  .signin span {
+    color: #42931a;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 500px) {
+    .flex {
+      flex-direction: column;
+    }
+  }

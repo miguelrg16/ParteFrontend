@@ -1,0 +1,56 @@
+<mat-toolbar class="toolbar">
+    <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <span>SPMatch</span>
+    <button matIconButton class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+        <mat-icon>favorite</mat-icon>
+    </button>
+</mat-toolbar>
+
+<div class="general">
+    <div class="actividades">
+        <p>Escoge las actividades en las que mejorar <button class="desplegable" (click)="desplegar()">V</button></p>
+        <ul *ngIf="desplegado" class="menu-desplegable">
+            <div class="inputForm">
+                <p>Selecciona 3 máximo: </p>
+                <input #buscar matInput (input)="filtrarDeportes(buscar.value)" id="buscar" placeholder="Buscar deporte..."
+                    class="input" type="text">
+            </div>
+
+            <cdk-virtual-scroll-viewport itemSize="50" class="scroll">
+                <div class="columnas">
+                    <div *ngFor="let opcion of deportesFiltrados" class="seleccion-deporte"
+                        (click)="seleccionarOpcion(opcion)">
+                        <img [src]="opcion.imageUrl" alt="{{ opcion.nombre }}" class="item-img" />
+                        <span class="item-nombre">{{ opcion.nombre }}</span>
+                    </div>
+                </div>
+            </cdk-virtual-scroll-viewport>
+        </ul>
+    </div>
+
+    <div class="menu-container">
+        <div class="entrenadores">
+
+        </div>
+        <div class="botones">
+
+        </div>
+    </div>
+
+    <mat-toolbar class="toolbar-final">
+        <button matIconButton class="example-icon">
+            <p>Home</p>
+        </button>
+        <button matIconButton class="example-icon">
+            <p>About</p>
+        </button>
+        <button matIconButton class="example-icon">
+            <p>Message</p>
+        </button>
+        <button matIconButton class="example-icon">
+            <p>Profile</p>
+        </button>
+    </mat-toolbar>
+</div>

@@ -1,0 +1,33 @@
+<div class="general">
+      <form class="form" [formGroup]="miFormulario" (ngSubmit)="enviar()">
+        <p class="title">Inicio Sesion</p>
+        <p class="message">Inicia sesion para poder disfrutar de todas nuestras funciones.</p>
+
+        <div class="inputForm">
+            <input matInput formControlName="email" placeholder="Email" id="email" name="email" class="input" type="text">
+        </div>
+        <div *ngIf="miFormulario.get('email')?.invalid && miFormulario.get('email')?.touched">
+            <small *ngIf="miFormulario.get('email')?.errors?.['required']">El email es obligatorio.</small>
+            <small *ngIf="miFormulario.get('email')?.errors?.['email']">El email tiene que ser de tipo email.</small>
+        </div>
+
+        <div class="inputForm">
+            <input matInput formControlName="contraseña" placeholder="Contraseña" id="contraseña" name="contraseña" class="input" type="password">
+        </div>
+        <div *ngIf="miFormulario.get('contraseña')?.invalid && miFormulario.get('contraseña')?.touched">
+            <small *ngIf="miFormulario.get('contraseña')?.errors?.['required']">El contraseña es obligatorio.</small>
+            <small *ngIf="miFormulario.get('contraseña')?.errors?.['minlength']">La contraseña tiene que tener mas de 5
+                caracteres.</small>
+            <small *ngIf="miFormulario.get('contraseña')?.errors?.['maxlength']">La contraseña tiene que tener menos de 10
+                caracteres.</small>
+        </div>
+
+        <button class="button-submit" type="submit" routerLink="/principal">Inicio</button>
+        <small *ngIf="miFormulario.invalid && miFormulario.get('boton')?.touched" class="error-message">
+            No se puede acceder, compruebe sus credenciales.
+        </small>
+
+        <p class="signin">No tienes cuenta? Registrate &nbsp;<span routerLink="../registerCli">Cliente</span>&nbsp;/&nbsp;<span routerLink="../registerEnt">Entrenador</span></p>
+
+    </form>
+</div>
